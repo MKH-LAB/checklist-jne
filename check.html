@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>현상설계공모 체크리스트</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif;background:#f4f4f0;color:#1a1a18;font-size:13px;line-height:1.6}
+.app-header{background:#1a1a18;color:#fff;padding:14px 20px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:100;flex-wrap:wrap}
+.app-title{font-size:15px;font-weight:600;flex:1;min-width:160px}
+.save-status{font-size:11px;color:#888;min-width:100px;text-align:right}
+.hbtn{padding:6px 14px;border-radius:6px;border:none;font-size:12px;font-weight:600;cursor:pointer}
+.hbtn-g{background:#3B6D11;color:#fff}.hbtn-g:hover{background:#2d5509}
+.hbtn-b{background:#185FA5;color:#fff}.hbtn-b:hover{background:#0f4a85}
+.hbtn-o{background:transparent;border:1px solid #555;color:#ccc}.hbtn-o:hover{color:#fff;border-color:#aaa}
+.main{padding:16px 20px;max-width:820px;margin:0 auto}
+.project-card{background:#fff;border-radius:10px;border:1px solid #e0e0da;padding:14px 16px;margin-bottom:14px}
+.project-card h2{font-size:11px;font-weight:700;color:#aaa;margin-bottom:10px;text-transform:uppercase;letter-spacing:.07em}
+.proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.proj-field label{font-size:11px;color:#999;display:block;margin-bottom:3px}
+.proj-field input{width:100%;padding:6px 9px;border-radius:6px;border:1px solid #ddd;font-size:12px;background:#fafaf8;color:#1a1a18}
+.proj-field input:focus{outline:none;border-color:#185FA5}
+.top-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.sum-card{padding:10px 12px;border-radius:10px;background:#fff;border:1px solid #e0e0da;text-align:center}
+.sum-num{font-size:22px;font-weight:700}.sum-label{font-size:10px;color:#999;margin-top:1px}.sum-pct{font-size:10px;margin-top:2px;font-weight:600}
+.c1{color:#185FA5}.c2{color:#6B4FA5}.c3{color:#3B6D11}.c4{color:#993C1D}
+.tabs{display:flex;gap:4px;margin-bottom:12px;flex-wrap:wrap}
+.tab-btn{padding:6px 14px;border-radius:20px;border:1px solid #ddd;background:#fff;font-size:12px;font-weight:600;cursor:pointer;color:#666}
+.tab-btn:hover{background:#f0f0ec}
+.tab-btn.active{color:#fff;border-color:transparent}
+.tb1.active{background:#185FA5}.tb2.active{background:#6B4FA5}.tb3.active{background:#3B6D11}.tb4.active{background:#993C1D}
+.phase-wrap{display:none}.phase-wrap.active{display:block}
+.section{margin-bottom:10px;border:1px solid #e0e0da;border-radius:10px;overflow:hidden;background:#fff}
+.sec-hdr{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#f0f0eb;cursor:pointer;user-select:none}
+.sec-num{font-size:11px;font-weight:700;color:#aaa;min-width:26px}
+.sec-hdr h3{font-size:13px;font-weight:600;flex:1;color:#1a1a18}
+.sec-cnt{font-size:11px;color:#999;white-space:nowrap}
+.chev{font-size:11px;color:#bbb;display:inline-block;transition:transform .2s}.chev.open{transform:rotate(180deg)}
+.pbar{height:2px;background:#e8e8e2;overflow:hidden}
+.pfill{height:100%;transition:width .3s}
+.pf1{background:#185FA5}.pf2{background:#6B4FA5}.pf3{background:#3B6D11}.pf4{background:#993C1D}
+.sec-body{display:none;padding:10px 14px 12px}.sec-body.open{display:block}
+.sub-t{font-size:10px;font-weight:700;color:#bbb;text-transform:uppercase;letter-spacing:.07em;margin:10px 0 4px;padding-top:8px;border-top:1px solid #f0f0ec}
+.sub-t:first-child{border-top:none;padding-top:0;margin-top:0}
+.item{display:flex;align-items:flex-start;gap:9px;padding:6px 0;border-bottom:1px solid #f5f5f0}
+.item:last-child{border-bottom:none}
+.item input[type=checkbox]{margin-top:3px;flex-shrink:0;cursor:pointer;width:14px;height:14px}
+.ib{flex:1}
+.it{font-size:13px;color:#1a1a18;font-weight:500;line-height:1.4}
+.it.done{text-decoration:line-through;color:#ccc;font-weight:400}
+.inote{font-size:11px;color:#999;margin-top:2px;line-height:1.5;font-style:italic}
+.badges{display:flex;flex-wrap:wrap;gap:3px;margin-top:4px}
+.badge{font-size:10px;padding:1px 6px;border-radius:20px;font-weight:600}
+.imp{background:#FCEBEB;color:#A32D2D;border:1px solid #F09595}
+.ai{background:#E6F1FB;color:#185FA5;border:1px solid #85B7EB}
+.blind{background:#F1EFE8;color:#5F5E5A;border:1px solid #B4B2A9}
+.abox{margin:6px 0 8px;padding:8px 11px;border-radius:7px;font-size:11px;line-height:1.6;border-left:3px solid}
+.abox-r{background:#FCEBEB;border-color:#E24B4A;color:#791F1F}
+.abox-a{background:#FAEEDA;border-color:#BA7517;color:#633806}
+.abox-b{background:#E6F1FB;border-color:#185FA5;color:#0C447C}
+.ai-section{margin-top:6px;background:#f5f5f0;border-radius:7px;border:1px solid #e5e5df;overflow:hidden}
+.ai-toggle{width:100%;text-align:left;padding:6px 10px;background:none;border:none;cursor:pointer;font-size:11px;color:#185FA5;font-weight:600}
+.ai-toggle:hover{background:#eeeeea}
+.ai-content{display:none;padding:8px 10px;border-top:1px solid #e5e5df}.ai-content.open{display:block}
+.plabel{font-size:10px;font-weight:700;color:#aaa;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.pbox{padding:7px 9px;border-radius:5px;background:#fff;border:1px solid #e0e0da;font-size:11px;color:#444;font-family:monospace;line-height:1.6;white-space:pre-wrap}
+.toast{position:fixed;bottom:20px;right:20px;padding:10px 18px;border-radius:8px;font-size:12px;font-weight:600;color:#fff;opacity:0;transition:opacity .3s;pointer-events:none;z-index:999}
+.toast.show{opacity:1}.toast-ok{background:#3B6D11}.toast-err{background:#993C1D}
+.footer{height:40px}
+</style>
+</head>
+<body>
+<div class="app-header">
+  <div class="app-title">현상설계공모 체크리스트</div>
+  <span class="save-status" id="saveStatus">저장 안 됨</span>
+  <button class="hbtn hbtn-b" onclick="loadData()">불러오기</button>
+  <button class="hbtn hbtn-g" onclick="saveData()">저장 (JSON)</button>
+  <button class="hbtn hbtn-o" onclick="resetAll()">초기화</button>
+</div>
+<div class="main">
+<div class="project-card">
+  <h2>프로젝트 정보</h2>
+  <div class="proj-grid">
+    <div class="proj-field"><label>프로젝트명</label><input id="pj_name" type="text" placeholder="공모 프로젝트명" oninput="markDirty()"></div>
+    <div class="proj-field"><label>발주처</label><input id="pj_client" type="text" placeholder="발주기관명" oninput="markDirty()"></div>
+    <div class="proj-field"><label>제출 마감일</label><input id="pj_deadline" type="text" placeholder="YYYY-MM-DD" oninput="markDirty()"></div>
+    <div class="proj-field"><label>심사일</label><input id="pj_jury" type="text" placeholder="YYYY-MM-DD" oninput="markDirty()"></div>
+    <div class="proj-field"><label>예정공사비</label><input id="pj_budget" type="text" placeholder="예: 130억원" oninput="markDirty()"></div>
+    <div class="proj-field"><label>연면적</label><input id="pj_area" type="text" placeholder="예: 2,700㎡" oninput="markDirty()"></div>
+  </div>
+</div>
+<div class="top-grid">
+  <div class="sum-card"><div class="sum-num c1" id="cnt1">0</div><div class="sum-label">1단계</div><div class="sum-pct c1" id="pct1">0%</div></div>
+  <div class="sum-card"><div class="sum-num c2" id="cnt2">0</div><div class="sum-label">2단계</div><div class="sum-pct c2" id="pct2">0%</div></div>
+  <div class="sum-card"><div class="sum-num c3" id="cnt3">0</div><div class="sum-label">3단계</div><div class="sum-pct c3" id="pct3">0%</div></div>
+  <div class="sum-card"><div class="sum-num c4" id="cnt4">0</div><div class="sum-label">4단계</div><div class="sum-pct c4" id="pct4">0%</div></div>
+</div>
+<div class="tabs">
+  <button class="tab-btn tb1 active" onclick="showPhase(1,this)">🟦 1단계 — 공모 준비</button>
+  <button class="tab-btn tb2" onclick="showPhase(2,this)">🟪 2단계 — 컨셉·배치</button>
+  <button class="tab-btn tb3" onclick="showPhase(3,this)">🟩 3단계 — 설계 발전</button>
+  <button class="tab-btn tb4" onclick="showPhase(4,this)">🟥 4단계 — 마무리·제출</button>
+</div>
+
+<!-- PHASE 1 -->
+<div class="phase-wrap active" id="phase1">
+
+<div class="section">
+<div class="sec-hdr" onclick="togSec(this)"><span class="sec-num">1-1</span><h3>지침서 핵심 조건 분석</h3><span class="sec-cnt" id="sc_s11">0/13</span><span class="chev open">▾</span></div>
+<div class="pbar"><div class="pfill pf1" id="sb_s11" style="width:0%"></div></div>
+<div class="sec-body open" id="s11_body">
+<div class="sub-t">수치 조건</div>
+<div class="item"><input type="checkbox" data-s="s11" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">건폐율 / 용적률 / 높이 / 층수 제한 정리</div></div></div>
+<div class="item"><input type="checkbox" data-s="s11" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">예정공사비 / 연면적 / 주차대수 정리</div></div></div>
+<div class="item"><input type="checkbox" data-s="s11" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">필수시설 / 선택시설 구분</div></div></div>
+<div class="item"><input type="checkbox" data-s="s11" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">제출물 규격 및 분량 제한 정리</div><div class="inote">용지 크기, 매수, 제본 방식, 파일 형식 등</div></div></div>
+<div class="item"><input type="checkbox" data-s="s11" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">적용 법규 범위 정리</div><div class="inote">용도지역, 특수구역 지정 여부, 인증 의무 등</div></div></div>
+<div class="sub-t">심사 대응</div>
+<div class="item"><input type="checkbox" data-s="s11" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">실격 조항 별도 추출</div><div class="badges"><span class="badge imp">실격주의</span></div><div class="inote">면적 초과, 블라인드 위반, 사전접촉 등 — 별도 목록화</div></div></div>
+<div class="item"><input type="checkbox" data-s="s11" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">"권장", "지향", "우선 고려" 문장 별도 표시</div><div class="inote">소프트 조건도 심사 반영 가능 — 반드시 체크</div></div></div>
+<div class="item"><input type="checkbox" data-s="s11" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">평가항목별 배점 정리</div></div></div>
+<div class="item"><input type="checkbox" data-s="s11" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">평가항목 중 "중요" / "필수" 표시 항목 우선순위 정리</div></div></div>
+<div class="item"><input type="checkbox" data-s="s11" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">발주처가 반복 강조하는 단어 체크</div><div class="inote">반드시 제안서 본문에서 동일 단어 사용</div></div></div>
+<div class="sub-t">AI 활용</div>
+<div class="item"><input type="checkbox" data-s="s11" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">지침서 PDF 핵심 수치·조건·실격기준 자동 요약</div><div class="badges"><span class="badge ai">AI 활용</span></div>
+<div class="ai-section"><button class="ai-toggle" onclick="togAI(this)">▸ 프롬프트 예시</button><div class="ai-content"><div class="plabel">Claude에 붙여넣기</div><div class="pbox">"첨부한 설계공모 지침서에서 다음 항목을 각각 표로 정리해줘:
+① 건축 제한 수치 (건폐율·용적률·연면적·층수·높이·공사비·용역기간)
+② 필수 이행사항
+③ 실격 및 감점 기준
+④ 3회 이상 반복 등장하는 핵심 키워드 빈도 순 목록"</div></div></div></div></div>
+<div class="item"><input type="checkbox" data-s="s11" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">제출일정 자동 역산표 생성</div><div class="badges"><span class="badge ai">AI 활용</span></div>
+<div class="ai-section"><button class="ai-toggle" onclick="togAI(this)">▸ 프롬프트 예시</button><div class="ai-content"><div class="plabel">Claude에 붙여넣기</div><div class="pbox">"다음 일정 기준으로 역산 주차별 작업 일정표를 만들어줘:
+- 참가 등록 마감: [날짜]
+- 질의 접수 마감: [날짜]
+- 제안서 제출: [날짜]
+- 심사일: [날짜]"</div></div></div></div></div>
+<div class="item"><input type="checkbox" data-s="s11" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">제출 서류 체크리스트 자동 생성</div><div class="badges"><span class="badge ai">AI 활용</span></div>
+<div class="ai-section"><button class="ai-toggle" onclick="togAI(this)">▸ 프롬프트 예시</button><div class="ai-content"><div class="plabel">Claude에 붙여넣기</div><div class="pbox">"지침서에서 참가 등록 시 제출 서류와 공모안 제출 시 제출 서류를 각각 분류해서 체크리스트 표로 만들어줘. 서식 번호, 부수, 유의사항 포함"</div></div></div></div></div>
+</div></div>
+
+<div class="section">
+<div class="sec-hdr" onclick="togSec(this)"><span class="sec-num">1-2</span><h3>심사 대응 전략 설정</h3><span class="sec-cnt" id="sc_s12">0/10</span><span class="chev open">▾</span></div>
+<div class="pbar"><div class="pfill pf1" id="sb_s12" style="width:0%"></div></div>
+<div class="sec-body open" id="s12_body">
+<div class="abox abox-a">반드시 정해야 할 것: "이 공모에서 우리가 이겨야 하는 이유 한 줄"</div>
+<div class="sub-t">분석</div>
+<div class="item"><input type="checkbox" data-s="s12" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">심사위원 소속·성향 조사</div><div class="inote">실무형 / 학계형 / 공공건축 경험 비중 파악</div></div></div>
+<div class="item"><input type="checkbox" data-s="s12" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">심사위원 최근 프로젝트 분석</div><div class="inote">심미성 중시형 vs 실용성 중시형</div></div></div>
+<div class="item"><input type="checkbox" data-s="s12" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">과거 유사 공모 당선작 분석</div><div class="inote">같은 발주처 또는 유사 용도·규모 공모 당선 경향</div></div></div>
+<div class="item"><input type="checkbox" data-s="s12" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">발주기관 선호 경향 분석</div><div class="inote">기존 공공건축물 스타일, 예산 집행 패턴, 민원 민감도</div></div></div>
+<div class="sub-t">전략 설정</div>
+<div class="item"><input type="checkbox" data-s="s12" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">"무난안 vs 상징안" 방향 결정</div><div class="badges"><span class="badge imp">필수 결정</span></div><div class="inote">투표제 심사라면 과반 확보 전략 우선 / 지명초청이라면 차별성 강조</div></div></div>
+<div class="item"><input type="checkbox" data-s="s12" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">차별화 포인트 3개 이상 정의</div><div class="inote">다른 팀이 하기 어려운 우리만의 강점 명확히</div></div></div>
+<div class="item"><input type="checkbox" data-s="s12" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">경쟁사 예상 전략 분석</div></div></div>
+<div class="sub-t">AI 활용</div>
+<div class="item"><input type="checkbox" data-s="s12" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">심사위원 작품 성향 요약</div><div class="badges"><span class="badge ai">AI 활용</span></div>
+<div class="ai-section"><button class="ai-toggle" onclick="togAI(this)">▸ 프롬프트 예시</button><div class="ai-content"><div class="plabel">Claude에 붙여넣기</div><div class="pbox">"심사위원 [이름] / 소속 [사무소명]의 대표 작품과 설계 성향을 조사해줘. 심미성 중시형인지 실용성 중시형인지, 공공건축 경험이 많은지 위주로 분석해줘"</div></div></div></div></div>
+<div class="item"><input type="checkbox" data-s="s12" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">차별화 포인트 한 문장 임팩트 문장화</div><div class="badges"><span class="badge ai">AI 활용</span></div>
+<div class="ai-section"><button class="ai-toggle" onclick="togAI(this)">▸ 프롬프트 예시</button><div class="ai-content"><div class="plabel">Claude에 붙여넣기</div><div class="pbox">"우리 안의 차별화 포인트 [내용]을 심사위원에게 30초 내 전달할 수 있는 한 문장으로 정리해줘. 발주처가 반복 강조한 키워드 [키워드 목록]을 반영해서"</div></div></div></div></div>
+<div class="item"><input type="checkbox" data-s="s12" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">포트폴리오 선정 전략 분석</div><div class="badges"><span class="badge ai">AI 활용</span></div>
+<div class="ai-section"><button class="ai-toggle" onclick="togAI(this)">▸ 프롬프트 예시</button><div class="ai-content"><div class="plabel">Claude에 붙여넣기</div><div class="pbox">"포트폴리오 평가기준: [기준 내용]
+제출 후보 실적: [실적 목록]
+위 기준으로 어느 작품을 제출하는 게 가장 유리한지 근거와 함께 분석해줘"</div></div></div></div></div>
+</div></div>
+
+<div class="section">
+<div class="sec-hdr" onclick="togSec(this)"><span class="sec-num">1-3</span><h3>대지 리스크 분석</h3><span class="sec-cnt" id="sc_s13">0/12</span><span class="chev open">▾</span></div>
+<div class="pbar"><div class="pfill pf1" id="sb_s13" style="width:0%"></div></div>
+<div class="sec-body open" id="s13_body">
+<div class="sub-t">현장 리스크</div>
+<div class="item"><input type="checkbox" data-s="s13" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">레벨차 / 경사도 처리 방안</div><div class="inote">BF 인증 기준과 연계 검토</div></div></div>
+<div class="item"><input type="checkbox" data-s="s13" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">일조 불리구간 파악</div></div></div>
+<div class="item"><input type="checkbox" data-s="s13" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">소음 유입 방향 확인</div><div class="inote">열람·집중 공간 배치와 연계</div></div></div>
+<div class="item"><input type="checkbox" data-s="s13" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">차량 진입 허용구간 및 제한구간 확인</div></div></div>
+<div class="item"><input type="checkbox" data-s="s13" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">공사 동선 계획 가능 여부</div></div></div>
+<div class="item"><input type="checkbox" data-s="s13" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">배수 위험 구간 / 침수 가능성</div></div></div>
+<div class="item"><input type="checkbox" data-s="s13" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">민원 예상 위치 파악</div><div class="inote">인접 주거지 일조·조망, 인근 시설 간섭 등</div></div></div>
+<div class="item"><input type="checkbox" data-s="s13" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">기존 시설물 철거 범위 확인</div></div></div>
+<div class="item"><input type="checkbox" data-s="s13" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">주변 건물 시선 간섭 / 조망 유리 지점 체크</div></div></div>
+<div class="item"><input type="checkbox" data-s="s13" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">특수 법적 제한 구간 확인</div><div class="inote">도시철도 저촉, 문화재 보호구역, 군사시설 등</div></div></div>
+<div class="sub-t">AI 활용</div>
+<div class="item"><input type="checkbox" data-s="s13" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">대지 SWOT 분석 초안</div><div class="badges"><span class="badge ai">AI 활용</span></div>
+<div class="ai-section"><button class="ai-toggle" onclick="togAI(this)">▸ 프롬프트 예시</button><div class="ai-content"><div class="plabel">Claude에 붙여넣기</div><div class="pbox">"다음 대지 조건을 설계 관점에서 SWOT으로 분석해줘:
+위치: [주소·지역] / 면적: [㎡] / 주변: [인접 시설·도로·공원 등] / 특이사항: [경사, 소음, 법규 특수조건 등]"</div></div></div></div></div>
+<div class="item"><input type="checkbox" data-s="s13" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">민원 시나리오 및 설계적 대응 방안 정리</div><div class="badges"><span class="badge ai">AI 활용</span></div>
+<div class="ai-section"><button class="ai-toggle" onclick="togAI(this)">▸ 프롬프트 예시</button><div class="ai-content"><div class="plabel">Claude에 붙여넣기</div><div class="pbox">"[용도] 신축 시 예상 민원 유형(일조·소음·조망·통행·프라이버시)과 각 민원에 대한 설계적 대응 방안을 정리해줘"</div></div></div></div></div>
+</div></div>
+
+<div class="section">
+<div class="sec-hdr" onclick="togSec(this)"><span class="sec-num">1-4</span><h3>운영 전략 초안 — 동선·보안·이용시나리오</h3><span class="sec-cnt" id="sc_s14">0/8</span><span class="chev open">▾</span></div>
+<div class="pbar"><div class="pfill pf1" id="sb_s14" style="width:0%"></div></div>
+<div class="sec-body open" id="s14_body">
+<div class="item"><input type="checkbox" data-s="s14" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">이용자 유형별 동선 분리 계획</div><div class="badges"><span class="badge imp">중요</span></div><div class="inote">일반이용자 / 관계자 / 관리자 동선 분리</div></div></div>
+<div class="item"><input type="checkbox" data-s="s14" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">시간대별 개방 범위 설정</div><div class="inote">일과시간 / 야간 / 주말·공휴일</div></div></div>
+<div class="item"><input type="checkbox" data-s="s14" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">야간 개방 공간 및 보안 계획</div></div></div>
+<div class="item"><input type="checkbox" data-s="s14" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">대규모 행사 운영 시나리오</div><div class="inote">다중 집중 시 피난·주차·엘리베이터 과부하</div></div></div>
+<div class="item"><input type="checkbox" data-s="s14" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">관리동선 — 자료납품·분리수거·유지보수</div></div></div>
+<div class="item"><input type="checkbox" data-s="s14" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">출입통제 전략 및 보안 구역 설정</div></div></div>
+<div class="item"><input type="checkbox" data-s="s14" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">이용자 유형별 동선 시나리오 표 작성</div><div class="badges"><span class="badge ai">AI 활용</span></div>
+<div class="ai-section"><button class="ai-toggle" onclick="togAI(this)">▸ 프롬프트 예시</button><div class="ai-content"><div class="plabel">Claude에 붙여넣기</div><div class="pbox">"이용자 유형: [유형1 / 유형2 / 유형3 / 관리자]
+각 유형별 진입 방향, 접근 가능 층, 이용 가능 공간, 통제 구간을 표로 정리해줘.
+시간대별(일과/야간/주말) 차이도 포함해줘"</div></div></div></div></div>
+<div class="item"><input type="checkbox" data-s="s14" data-p="1" onchange="upd(this)"><div class="ib"><div class="it">지침서 특수 운영 요구사항 정리</div><div class="badges"><span class="badge ai">AI 활용</span></div>
+<div class="ai-section"><button class="ai-toggle" onclick="togAI(this)">▸ 프롬프트 예시</button><div class="ai-content"><div class="plabel">Claude에 붙여넣기</div><div class="pbox">"지침서에서 운영·관리 관련 요구사항(24시간 개방, 동선 분리, 보안 방식 등)을 모두 추출하고, 각 요구사항을 설계에서 어떻게 구현할 수 있는지 방안을 제안해줘"</div></div></div></div></div>
+</div></div>
+
+</div><!-- /phase1 -->
+<!-- PHASE 2 -->
+<div class="phase-wrap" id="phase2">
+
+<div class="section">
+<div class="sec-hdr" onclick="togSec(this)"><span class="sec-num">2-1</span><h3>배치안 다중 검토</h3><span class="sec-cnt" id="sc_s21">0/10</span><span class="chev open">▾</span></div>
+<div class="pbar"><div class="pfill pf2" id="sb_s21" style="width:0%"></div></div>
+<div class="sec-body open" id="s21_body">
+<div class="abox abox-a">처음 안에 꽂혀서 끝까지 가면 위험함. 최소 3개 이상 비교 후 결정.</div>
+<div class="item"><input type="checkbox" data-s="s21" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">최소 3개 이상 배치안 작성 — 유형별 비교</div><div class="inote">매스형 / 중정형 / 분절형 등 다양한 유형 검토</div></div></div>
+<div class="item"><input type="checkbox" data-s="s21" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">주변 시설·공원·도로와의 연계 방식 비교</div></div></div>
+<div class="item"><input type="checkbox" data-s="s21" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">보행 접근성 — 주요 방향별 진입 검토</div></div></div>
+<div class="item"><input type="checkbox" data-s="s21" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">인접 건물·시설 영향 최소화 검토</div><div class="badges"><span class="badge imp">중요</span></div><div class="inote">시선 차폐, 일조, 소음 등 민원 요소</div></div></div>
+<div class="item"><input type="checkbox" data-s="s21" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">용적률·건폐율 최대 활용도 각 안별 수치 계산</div></div></div>
+<div class="item"><input type="checkbox" data-s="s21" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">상징성 비교</div></div></div>
+<div class="item"><input type="checkbox" data-s="s21" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">시공성 비교 — 대지 여건 반영</div></div></div>
+<div class="item"><input type="checkbox" data-s="s21" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">유지관리성 비교</div></div></div>
+<div class="item"><input type="checkbox" data-s="s21" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">특수 연결 요소(연결복도·브릿지 등) 위치 검토</div><div class="inote">지침서에서 요구하는 연결 요소가 있을 경우</div></div></div>
+<div class="item"><input type="checkbox" data-s="s21" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">배치안 비교 평가표 작성</div><div class="badges"><span class="badge ai">AI 활용</span></div>
+<div class="ai-section"><button class="ai-toggle" onclick="togAI(this)">▸ 프롬프트 예시</button><div class="ai-content"><div class="plabel">Claude에 붙여넣기</div><div class="pbox">"배치안 [n]가지를 아래 기준으로 5점 만점 비교 평가표 만들어줘:
+보행접근성 / 주변연계 / 인접영향 최소화 / 용적률 활용 / 상징성 / 시공성 / 유지관리성
+각 항목 점수와 총점, 추천 이유 포함"</div></div></div></div></div>
+</div></div>
+
+<div class="section">
+<div class="sec-hdr" onclick="togSec(this)"><span class="sec-num">2-2</span><h3>컨셉 검증</h3><span class="sec-cnt" id="sc_s22">0/9</span><span class="chev open">▾</span></div>
+<div class="pbar"><div class="pfill pf2" id="sb_s22" style="width:0%"></div></div>
+<div class="sec-body open" id="s22_body">
+<div class="item"><input type="checkbox" data-s="s22" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">한 문장으로 설명 가능한가</div><div class="badges"><span class="badge imp">중요</span></div></div></div>
+<div class="item"><input type="checkbox" data-s="s22" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">대표 이미지 한 장으로 설명 가능한가</div></div></div>
+<div class="item"><input type="checkbox" data-s="s22" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">심사위원이 30초 내 이해 가능한가</div></div></div>
+<div class="item"><input type="checkbox" data-s="s22" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">컨셉 ↔ 운영논리 연결되는가</div></div></div>
+<div class="item"><input type="checkbox" data-s="s22" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">컨셉 ↔ 평면 일치하는가</div></div></div>
+<div class="item"><input type="checkbox" data-s="s22" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">컨셉 ↔ 입면 연결되는가</div></div></div>
+<div class="item"><input type="checkbox" data-s="s22" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">컨셉 스토리라인 구성</div><div class="badges"><span class="badge ai">AI 활용</span></div>
+<div class="ai-section"><button class="ai-toggle" onclick="togAI(this)">▸ 프롬프트 예시</button><div class="ai-content"><div class="plabel">Claude에 붙여넣기</div><div class="pbox">"설계 컨셉 [내용]을 바탕으로 제안서 스토리라인을 구성해줘.
+흐름: 사업 목적 → 대지 해석 → 컨셉 도출 → 공간 구현 → 운영 연계"</div></div></div></div></div>
+<div class="item"><input type="checkbox" data-s="s22" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">경쟁안 대비 차별성 문장화</div><div class="badges"><span class="badge ai">AI 활용</span></div>
+<div class="ai-section"><button class="ai-toggle" onclick="togAI(this)">▸ 프롬프트 예시</button><div class="ai-content"><div class="plabel">Claude에 붙여넣기</div><div class="pbox">"우리 안의 핵심 차별점 [내용]을 아래 구조로 3가지 작성해줘:
+'다른 팀은 ___하지만, 우리는 ___한다'"</div></div></div></div></div>
+<div class="item"><input type="checkbox" data-s="s22" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">컨셉 키워드 — 발주처 언어와 일치 확인</div><div class="badges"><span class="badge ai">AI 활용</span></div>
+<div class="ai-section"><button class="ai-toggle" onclick="togAI(this)">▸ 프롬프트 예시</button><div class="ai-content"><div class="plabel">Claude에 붙여넣기</div><div class="pbox">"우리 컨셉 문구: [내용]
+발주처 강조 키워드: [키워드 목록]
+빠진 키워드를 자연스럽게 추가하는 방법을 제안해줘"</div></div></div></div></div>
+</div></div>
+
+<div class="section">
+<div class="sec-hdr" onclick="togSec(this)"><span class="sec-num">2-3</span><h3>법규 조기 검토</h3><span class="sec-cnt" id="sc_s23">0/10</span><span class="chev open">▾</span></div>
+<div class="pbar"><div class="pfill pf2" id="sb_s23" style="width:0%"></div></div>
+<div class="sec-body open" id="s23_body">
+<div class="abox abox-r">법규는 후반에 보면 이미 늦음. 배치안 확정 전에 반드시 검토.</div>
+<div class="item"><input type="checkbox" data-s="s23" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">직통계단 수 및 위치 검토</div></div></div>
+<div class="item"><input type="checkbox" data-s="s23" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">피난거리 검토</div></div></div>
+<div class="item"><input type="checkbox" data-s="s23" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">방화구획 검토</div></div></div>
+<div class="item"><input type="checkbox" data-s="s23" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">BF 인증 기준 — 경사로·장애인 동선</div><div class="badges"><span class="badge imp">중요</span></div></div></div>
+<div class="item"><input type="checkbox" data-s="s23" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">주차대수 검토</div></div></div>
+<div class="item"><input type="checkbox" data-s="s23" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">채광 / 일조 검토</div></div></div>
+<div class="item"><input type="checkbox" data-s="s23" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">층별 용도 적합 여부 검토</div></div></div>
+<div class="item"><input type="checkbox" data-s="s23" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">다중이용시설 해당 여부 — 피난 기준 강화</div><div class="inote">대규모 집회실·강당·공연장 포함 시</div></div></div>
+<div class="item"><input type="checkbox" data-s="s23" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">에너지·인증 의무 기준 확인</div><div class="inote">에너지효율등급, 제로에너지, 신재생에너지 비율 등</div></div></div>
+<div class="item"><input type="checkbox" data-s="s23" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">적용 법규 체크리스트 자동 생성</div><div class="badges"><span class="badge ai">AI 활용</span></div>
+<div class="ai-section"><button class="ai-toggle" onclick="togAI(this)">▸ 프롬프트 예시</button><div class="ai-content"><div class="plabel">Claude에 붙여넣기</div><div class="pbox">"[용도], [연면적], [용도지역], [특수조건] 기준으로 설계 시 반드시 검토해야 할 법규 항목과 각 기준치를 표로 정리해줘. 피난·소방·주차·에너지·BF·인증 포함"</div></div></div></div></div>
+</div></div>
+
+<div class="section">
+<div class="sec-hdr" onclick="togSec(this)"><span class="sec-num">2-4</span><h3>구조·설비 현실성 검토</h3><span class="sec-cnt" id="sc_s24">0/8</span><span class="chev open">▾</span></div>
+<div class="pbar"><div class="pfill pf2" id="sb_s24" style="width:0%"></div></div>
+<div class="sec-body open" id="s24_body">
+<div class="item"><input type="checkbox" data-s="s24" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">경제스팬 검토</div></div></div>
+<div class="item"><input type="checkbox" data-s="s24" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">전이구조 여부 검토</div></div></div>
+<div class="item"><input type="checkbox" data-s="s24" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">과도한 캔틸레버 여부</div></div></div>
+<div class="item"><input type="checkbox" data-s="s24" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">설비 샤프트 위치 및 층별 연속성</div></div></div>
+<div class="item"><input type="checkbox" data-s="s24" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">기계실·설비실 규모 및 접근성</div></div></div>
+<div class="item"><input type="checkbox" data-s="s24" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">특수 구조 요소(브릿지·복층·대공간) 현실성</div></div></div>
+<div class="item"><input type="checkbox" data-s="s24" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">신재생에너지 설비 위치 및 하중 검토</div></div></div>
+<div class="item"><input type="checkbox" data-s="s24" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">특수 하중 공간 바닥 적재하중 검토</div><div class="inote">서고·기계실·대형 장비 공간 등</div></div></div>
+</div></div>
+
+<div class="section">
+<div class="sec-hdr" onclick="togSec(this)"><span class="sec-num">2-5</span><h3>공간 프로그램 검토</h3><span class="sec-cnt" id="sc_s25">0/9</span><span class="chev open">▾</span></div>
+<div class="pbar"><div class="pfill pf2" id="sb_s25" style="width:0%"></div></div>
+<div class="sec-body open" id="s25_body">
+<div class="item"><input type="checkbox" data-s="s25" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">주요 공간 관계 — 인접·분리 배치 결정</div><div class="inote">소음 공간 분리 / 연계 기능 인접</div></div></div>
+<div class="item"><input type="checkbox" data-s="s25" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">소음 공간 분리 여부</div></div></div>
+<div class="item"><input type="checkbox" data-s="s25" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">공용공간 활성화 여부</div></div></div>
+<div class="item"><input type="checkbox" data-s="s25" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">체류공간 충분 여부</div></div></div>
+<div class="item"><input type="checkbox" data-s="s25" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">취약 이용자(어린이·노인·장애인) 안전성</div></div></div>
+<div class="item"><input type="checkbox" data-s="s25" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">관리자 시야 확보 여부</div></div></div>
+<div class="item"><input type="checkbox" data-s="s25" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">지침서 필수 시설 면적 기준 준수 확인</div></div></div>
+<div class="item"><input type="checkbox" data-s="s25" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">층별 면적 배분 시뮬레이션</div><div class="badges"><span class="badge ai">AI 활용</span></div>
+<div class="ai-section"><button class="ai-toggle" onclick="togAI(this)">▸ 프롬프트 예시</button><div class="ai-content"><div class="plabel">Claude에 붙여넣기</div><div class="pbox">"연면적 [㎡], 층수 [지하n/지상n층], 필수 고정 공간 [공간명 면적] 조건으로 층별 면적 배분표를 3가지 시나리오로 만들어줘. 각 시나리오 장단점 포함"</div></div></div></div></div>
+<div class="item"><input type="checkbox" data-s="s25" data-p="2" onchange="upd(this)"><div class="ib"><div class="it">각 실 공간 설명 문구 초안 작성</div><div class="badges"><span class="badge ai">AI 활용</span></div>
+<div class="ai-section"><button class="ai-toggle" onclick="togAI(this)">▸ 프롬프트 예시</button><div class="ai-content"><div class="plabel">Claude에 붙여넣기</div><div class="pbox">"다음 공간의 제안서용 설명 문구를 각각 3~4문장으로 작성해줘:
+[공간명 / 면적 / 이용대상 / 주요 기능]
+이용대상·공간 특징·설계 포인트 중심으로"</div></div></div></div></div>
+</div></div>
+
+</div><!-- /phase2 -->
+<!-- PHASE 3 -->
+<div class="phase-wrap" id="phase3">
+<div class="section">
+<div class="sec-hdr" onclick="togSec(this)"><span class="sec-num">3-1</span><h3>심사판 기준 검토</h3><span class="sec-cnt" id="sc_s31">0/7</span><span class="chev open">▾</span></div>
+<div class="pbar"><div class="pfill pf3" id="sb_s31" style="width:0%"></div></div>
+<div class="sec-body open" id="s31_body">
+<div class="abox abox-a">심사장은 확대해서 안 봄. 축소 출력 상태에서 읽히는지 반드시 확인.</div>
+<div class="item"><input type="checkbox" data-s="s31" data-p="3" onchange="upd(this)"><div class="ib"><div class="it">축소 출력 시 핵심 내용 가독성 확인</div><div class="badges"><span class="badge imp">중요</span></div></div></div>
+<div class="item"><input type="checkbox" data-s="s31" data-p="3" onchange="upd(this)"><div class="ib"><div class="it">작은 글씨 과다 여부 — 최소 글자 크기 준수</div></div></div>
+<div class="item"><input type="checkbox" data-s="s31" data-p="3" onchange="upd(this)"><div class="ib"><div class="it">핵심 다이어그램 강조 여부</div></div></div>
+<div class="item"><input type="checkbox" data-s="s31" data-p="3" onchange="upd(this)"><div class="ib"><div class="it">시선 흐름 자연스러운가</div></div></div>
+<div class="item"><input type="checkbox" data-s="s31" data-p="3" onchange="upd(this)"><div class="ib"><div class="it">정보 밀도 과하지 않은가</div></div></div>
+<div class="item"><input type="checkbox" data-s="s31" data-p="3" onchange="upd(this)"><div class="ib"><div class="it">강조 순서 명확한가 — 평가항목 우선순위 반영</div></div></div>
+<div class="item"><input type="checkbox" data-s="s31" data-p="3" onchange="upd(this)"><div class="ib"><div class="it">지침서 이미지 규격 준수 확인</div><div class="inote">렌더링 허용 여부, 3D 이미지 제한 조건 등</div></div></div>
+</div></div>
+
+<div class="section">
+<div class="sec-hdr" onclick="togSec(this)"><span class="sec-num">3-2</span><h3>페이지 전략 구성</h3><span class="sec-cnt" id="sc_s32">0/8</span><span class="chev open">▾</span></div>
+<div class="pbar"><div class="pfill pf3" id="sb_s32" style="width:0%"></div></div>
+<div class="sec-body open" id="s32_body">
+<div class="item"><input type="checkbox" data-s="s32" data-p="3" onchange="upd(this)"><div class="ib"><div class="it">페이지별 역할 정의 — 지침서 규정 매수 내</div></div></div>
+<div class="item"><input type="checkbox" data-s="s32" data-p="3" onchange="upd(this)"><div class="ib"><div class="it">첫 페이지 임팩트 확보 — 30초 내 컨셉 전달</div></div></div>
+<div class="item"><input type="checkbox" data-s="s32" data-p="3" onchange="upd(this)"><div class="ib"><div class="it">컨셉 → 배치 → 동선 → 운영 흐름 정리</div></div></div>
+<div class="item"><input type="checkbox" data-s="s32" data-p="3" onchange="upd(this)"><div class="ib"><div class="it">이미지와 텍스트 균형</div></div></div>
+<div class="item"><input type="checkbox" data-s="s32" data-p="3" onchange="upd(this)"><div class="ib"><div class="it">다이어그램 반복 제거</div></div></div>
+<div class="item"><input type="checkbox" data-s="s32" data-p="3" onchange="upd(this)"><div class="ib"><div class="it">중요 내용 앞쪽 우선 배치</div></div></div>
+<div class="item"><input type="checkbox" data-s="s32" data-p="3" onchange="upd(this)"><div class="ib"><div class="it">평가항목별 페이지 배분 최적화</div><div class="badges"><span class="badge ai">AI 활용</span></div>
+<div class="ai-section"><button class="ai-toggle" onclick="togAI(this)">▸ 프롬프트 예시</button><div class="ai-content"><div class="plabel">Claude에 붙여넣기</div><div class="pbox">"제안서 총 [n]쪽 내 평가항목: [항목1 / 항목2 / 항목3]
+각 항목의 심사 비중을 고려한 최적 페이지 배분안과 각 페이지 구성 내용을 제안해줘"</div></div></div></div></div>
+<div class="item"><input type="checkbox" data-s="s32" data-p="3" onchange="upd(this)"><div class="ib"><div class="it">각 과제별 본문 설명 텍스트 초안 작성</div><div class="badges"><span class="badge ai">AI 활용</span></div>
+<div class="ai-section"><button class="ai-toggle" onclick="togAI(this)">▸ 프롬프트 예시</button><div class="ai-content"><div class="plabel">Claude에 붙여넣기</div><div class="pbox">"평가항목 '[항목명]'에 대해 우리 설계안 [내용]을 바탕으로 제안서 본문 설명(300자 내외)을 전문 건축사 어조로 작성해줘"</div></div></div></div></div>
+</div></div>
+
+<div class="section">
+<div class="sec-hdr" onclick="togSec(this)"><span class="sec-num">3-3</span><h3>대표 이미지 전략</h3><span class="sec-cnt" id="sc_s33">0/5</span><span class="chev open">▾</span></div>
+<div class="pbar"><div class="pfill pf3" id="sb_s33" style="width:0%"></div></div>
+<div class="sec-body open" id="s33_body">
+<div class="item"><input type="checkbox" data-s="s33" data-p="3" onchange="upd(this)"><div class="ib"><div class="it">가장 설명력 높은 공간인가</div><div class="badges"><span class="badge imp">중요</span></div></div></div>
+<div class="item"><input type="checkbox" data-s="s33" data-p="3" onchange="upd(this)"><div class="ib"><div class="it">운영 장면이 보이는가 — 사람과 이용 흐름 포함</div></div></div>
+<div class="item"><input type="checkbox" data-s="s33" data-p="3" onchange="upd(this)"><div class="ib"><div class="it">건축 의도가 읽히는가</div></div></div>
+<div class="item"><input type="checkbox" data-s="s33" data-p="3" onchange="upd(this)"><div class="ib"><div class="it">단순 예쁜 CG가 아닌가</div></div></div>
+<div class="item"><input type="checkbox" data-s="s33" data-p="3" onchange="upd(this)"><div class="ib"><div class="it">지침서 이미지 파일 규격 준수 — 형식·용량·해상도</div></div></div>
+</div></div>
+
+<div class="section">
+<div class="sec-hdr" onclick="togSec(this)"><span class="sec-num">3-4</span><h3>경제성 검토 (VE)</h3><span class="sec-cnt" id="sc_s34">0/8</span><span class="chev open">▾</span></div>
+<div class="pbar"><div class="pfill pf3" id="sb_s34" style="width:0%"></div></div>
+<div class="sec-body open" id="s34_body">
+<div class="item"><input type="checkbox" data-s="s34" data-p="3" onchange="upd(this)"><div class="ib"><div class="it">외장 재료 현실성 — 예산 내 가능한 재료</div></div></div>
+<div class="item"><input type="checkbox" data-s="s34" data-p="3" onchange="upd(this)"><div class="ib"><div class="it">시공 난이도 과도 여부</div></div></div>
+<div class="item"><input type="checkbox" data-s="s34" data-p="3" onchange="upd(this)"><div class="ib"><div class="it">특수 디테일 과다 여부</div></div></div>
+<div class="item"><input type="checkbox" data-s="s34" data-p="3" onchange="upd(this)"><div class="ib"><div class="it">유지관리 비용 현실성</div></div></div>
+<div class="item"><input type="checkbox" data-s="s34" data-p="3" onchange="upd(this)"><div class="ib"><div class="it">구조 경제성 — 불필요한 전이구조 방지</div></div></div>
+<div class="item"><input type="checkbox" data-s="s34" data-p="3" onchange="upd(this)"><div class="ib"><div class="it">공사비 초과 리스크 구간 파악</div></div></div>
+<div class="item"><input type="checkbox" data-s="s34" data-p="3" onchange="upd(this)"><div class="ib"><div class="it">공종별 예산 배분 초안 작성</div><div class="badges"><span class="badge ai">AI 활용</span></div>
+<div class="ai-section"><button class="ai-toggle" onclick="togAI(this)">▸ 프롬프트 예시</button><div class="ai-content"><div class="plabel">Claude에 붙여넣기</div><div class="pbox">"[용도] 신축, 연면적 [㎡], 총공사비 [금액] 기준으로 건축·토목·조경·기계·전기·통신·소방 공종별 공사비 배분 비율과 금액을 표로 만들어줘"</div></div></div></div></div>
+<div class="item"><input type="checkbox" data-s="s34" data-p="3" onchange="upd(this)"><div class="ib"><div class="it">VE 포인트 및 유지관리 리스크 분석</div><div class="badges"><span class="badge ai">AI 활용</span></div>
+<div class="ai-section"><button class="ai-toggle" onclick="togAI(this)">▸ 프롬프트 예시</button><div class="ai-content"><div class="plabel">Claude에 붙여넣기</div><div class="pbox">"[용도] 공공건축물 신축 시 일반적인 VE 포인트 10개와 장기 유지관리 비용이 높아지는 설계 요소를 정리해줘. 외장재·구조·설비·마감 항목 포함"</div></div></div></div></div>
+</div></div>
+
+<div class="section">
+<div class="sec-hdr" onclick="togSec(this)"><span class="sec-num">3-5</span><h3>운영 시나리오 & 차별화 논리</h3><span class="sec-cnt" id="sc_s35">0/8</span><span class="chev open">▾</span></div>
+<div class="pbar"><div class="pfill pf3" id="sb_s35" style="width:0%"></div></div>
+<div class="sec-body open" id="s35_body">
+<div class="sub-t">운영 시나리오</div>
+<div class="item"><input type="checkbox" data-s="s35" data-p="3" onchange="upd(this)"><div class="ib"><div class="it">평일 일과시간 운영 시나리오</div></div></div>
+<div class="item"><input type="checkbox" data-s="s35" data-p="3" onchange="upd(this)"><div class="ib"><div class="it">야간 / 주말 운영 시나리오</div></div></div>
+<div class="item"><input type="checkbox" data-s="s35" data-p="3" onchange="upd(this)"><div class="ib"><div class="it">대규모 행사 운영 시나리오</div></div></div>
+<div class="item"><input type="checkbox" data-s="s35" data-p="3" onchange="upd(this)"><div class="ib"><div class="it">이용자 유형 충돌 시나리오 검토</div></div></div>
+<div class="sub-t">차별화 논리</div>
+<div class="item"><input type="checkbox" data-s="s35" data-p="3" onchange="upd(this)"><div class="ib"><div class="it">다른 팀도 할 수 있는 이야기 제거</div></div></div>
+<div class="item"><input type="checkbox" data-s="s35" data-p="3" onchange="upd(this)"><div class="ib"><div class="it">"왜 다른가" 설명 가능한가</div></div></div>
+<div class="item"><input type="checkbox" data-s="s35" data-p="3" onchange="upd(this)"><div class="ib"><div class="it">발주처 핵심 문제 해결 논리 명확화</div><div class="inote">사업 배경의 핵심 문제를 우리 안이 어떻게 해결하는지</div></div></div>
+<div class="item"><input type="checkbox" data-s="s35" data-p="3" onchange="upd(this)"><div class="ib"><div class="it">설계 논리 일관성 — 컨셉↔배치↔평면↔입면↔구조↔재료</div></div></div>
+</div></div>
+</div><!-- /phase3 -->
+
+<!-- PHASE 4 -->
+<div class="phase-wrap" id="phase4">
+<div class="section">
+<div class="sec-hdr" onclick="togSec(this)"><span class="sec-num">4-1</span><h3>블라인드 최종 검수</h3><span class="sec-cnt" id="sc_s41">0/9</span><span class="chev open">▾</span></div>
+<div class="pbar"><div class="pfill pf4" id="sb_s41" style="width:0%"></div></div>
+<div class="sec-body open" id="s41_body">
+<div class="abox abox-r">의외로 여기서 실격 많이 남. 제출 전 반드시 다른 사람이 교차 검토할 것.</div>
+<div class="item"><input type="checkbox" data-s="s41" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">회사명·담당자명 노출 여부 전수 확인</div><div class="badges"><span class="badge imp">실격</span></div></div></div>
+<div class="item"><input type="checkbox" data-s="s41" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">PDF 파일 속성·메타데이터 삭제</div><div class="badges"><span class="badge imp">실격</span></div><div class="inote">파일 작성자, 회사명, 프로그램 정보 등</div></div></div>
+<div class="item"><input type="checkbox" data-s="s41" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">CAD 레이어명 회사명 포함 여부</div><div class="badges"><span class="badge blind">블라인드</span></div></div></div>
+<div class="item"><input type="checkbox" data-s="s41" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">이미지 EXIF 데이터 삭제</div><div class="badges"><span class="badge blind">블라인드</span></div></div></div>
+<div class="item"><input type="checkbox" data-s="s41" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">도면 서명·인장 삭제</div><div class="badges"><span class="badge blind">블라인드</span></div></div></div>
+<div class="item"><input type="checkbox" data-s="s41" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">렌더링 파일 경로 / 숨은 텍스트 확인</div><div class="badges"><span class="badge blind">블라인드</span></div></div></div>
+<div class="item"><input type="checkbox" data-s="s41" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">USB 파일 오류·바이러스 검토</div></div></div>
+<div class="item"><input type="checkbox" data-s="s41" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">제안서 텍스트 내 업체 특정 표현 AI 검색</div><div class="badges"><span class="badge ai">AI 활용</span><span class="badge imp">실격</span></div>
+<div class="ai-section"><button class="ai-toggle" onclick="togAI(this)">▸ 프롬프트 예시</button><div class="ai-content"><div class="plabel">Claude에 붙여넣기</div><div class="pbox">"아래 제안서 텍스트에서 특정 업체를 식별할 수 있는 표현을 모두 찾아줘:
+- 회사명, 프로젝트명, 인물 이름
+- 업체를 연상시키는 고유 표현이나 슬로건
+[텍스트 붙여넣기]"</div></div></div></div></div>
+<div class="item"><input type="checkbox" data-s="s41" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">교차 검토 — 작업자 외 제3자 최종 확인</div><div class="badges"><span class="badge imp">중요</span></div></div></div>
+</div></div>
+
+<div class="section">
+<div class="sec-hdr" onclick="togSec(this)"><span class="sec-num">4-2</span><h3>출력 테스트</h3><span class="sec-cnt" id="sc_s42">0/6</span><span class="chev open">▾</span></div>
+<div class="pbar"><div class="pfill pf4" id="sb_s42" style="width:0%"></div></div>
+<div class="sec-body open" id="s42_body">
+<div class="item"><input type="checkbox" data-s="s42" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">실제 출력 색감 확인 — 모니터와 출력 차이</div></div></div>
+<div class="item"><input type="checkbox" data-s="s42" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">회색선 가독성 확인</div></div></div>
+<div class="item"><input type="checkbox" data-s="s42" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">야간 투시도 암부 — 출력 시 뭉개짐</div></div></div>
+<div class="item"><input type="checkbox" data-s="s42" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">글자 크기 출력 가독성</div></div></div>
+<div class="item"><input type="checkbox" data-s="s42" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">선 두께 확인</div></div></div>
+<div class="item"><input type="checkbox" data-s="s42" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">보드 2~3m 거리 가독성 확인</div><div class="badges"><span class="badge imp">중요</span></div></div></div>
+</div></div>
+
+<div class="section">
+<div class="sec-hdr" onclick="togSec(this)"><span class="sec-num">4-3</span><h3>설명 없이 보기 테스트</h3><span class="sec-cnt" id="sc_s43">0/5</span><span class="chev open">▾</span></div>
+<div class="pbar"><div class="pfill pf4" id="sb_s43" style="width:0%"></div></div>
+<div class="sec-body open" id="s43_body">
+<div class="abox abox-r">심사위원은 생각보다 빨리 넘김. 10초·30초 테스트 반드시 실시.</div>
+<div class="item"><input type="checkbox" data-s="s43" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">10초 내 핵심 이해 가능한가</div><div class="badges"><span class="badge imp">중요</span></div></div></div>
+<div class="item"><input type="checkbox" data-s="s43" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">30초 내 전체 전략 이해 가능한가</div></div></div>
+<div class="item"><input type="checkbox" data-s="s43" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">제목과 이미지 연결되는가</div></div></div>
+<div class="item"><input type="checkbox" data-s="s43" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">컨셉과 평면 연결되는가</div></div></div>
+<div class="item"><input type="checkbox" data-s="s43" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">삭제 검토 — 의미없는 다이어그램·반복설명·장식 과다 제거</div></div></div>
+</div></div>
+
+<div class="section">
+<div class="sec-hdr" onclick="togSec(this)"><span class="sec-num">4-4</span><h3>실격 리스크 최종 점검</h3><span class="sec-cnt" id="sc_s44">0/9</span><span class="chev open">▾</span></div>
+<div class="pbar"><div class="pfill pf4" id="sb_s44" style="width:0%"></div></div>
+<div class="sec-body open" id="s44_body">
+<div class="item"><input type="checkbox" data-s="s44" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">연면적 / 규모 초과 여부</div><div class="badges"><span class="badge imp">실격</span></div></div></div>
+<div class="item"><input type="checkbox" data-s="s44" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">필수 고정 공간 면적 기준 준수</div><div class="badges"><span class="badge imp">실격</span></div></div></div>
+<div class="item"><input type="checkbox" data-s="s44" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">건축법 등 법규 중대 위반 여부</div><div class="badges"><span class="badge imp">실격</span></div></div></div>
+<div class="item"><input type="checkbox" data-s="s44" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">지침서 규정 매수 초과 여부</div><div class="badges"><span class="badge imp">실격</span></div></div></div>
+<div class="item"><input type="checkbox" data-s="s44" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">제출 파일 형식 오류</div><div class="badges"><span class="badge imp">실격</span></div></div></div>
+<div class="item"><input type="checkbox" data-s="s44" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">제출 서류 전체 누락 없음</div><div class="badges"><span class="badge imp">실격</span></div></div></div>
+<div class="item"><input type="checkbox" data-s="s44" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">용지 규격·제본 방식 준수</div></div></div>
+<div class="item"><input type="checkbox" data-s="s44" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">실격 기준 역체크 — AI 자가 진단</div><div class="badges"><span class="badge ai">AI 활용</span><span class="badge imp">실격</span></div>
+<div class="ai-section"><button class="ai-toggle" onclick="togAI(this)">▸ 프롬프트 예시</button><div class="ai-content"><div class="plabel">Claude에 붙여넣기</div><div class="pbox">"아래 제안서 텍스트에서 실격 기준에 해당할 수 있는 내용을 찾아줘:
+① 특정 업체 식별 가능 문구
+② 지침서 규정 매수·규격 위반 내용
+③ 건축 법령 중대 위반
+④ 지침서 규정 면적·규모 초과
+⑤ 지침서 필수 이행사항 미반영
+[제안서 텍스트 붙여넣기]"</div></div></div></div></div>
+<div class="item"><input type="checkbox" data-s="s44" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">필수 이행사항 전체 반영 여부 최종 확인</div><div class="badges"><span class="badge ai">AI 활용</span></div>
+<div class="ai-section"><button class="ai-toggle" onclick="togAI(this)">▸ 프롬프트 예시</button><div class="ai-content"><div class="plabel">Claude에 붙여넣기</div><div class="pbox">"지침서 필수 이행사항 목록: [항목1 / 항목2 / 항목3]
+제안서에서 각 항목이 언급·반영되었는지 확인하고 빠진 항목을 표시해줘.
+[제안서 텍스트 붙여넣기]"</div></div></div></div></div>
+</div></div>
+
+<div class="section">
+<div class="sec-hdr" onclick="togSec(this)"><span class="sec-num">4-5</span><h3>발표 대응 준비</h3><span class="sec-cnt" id="sc_s45">0/9</span><span class="chev open">▾</span></div>
+<div class="pbar"><div class="pfill pf4" id="sb_s45" style="width:0%"></div></div>
+<div class="sec-body open" id="s45_body">
+<div class="item"><input type="checkbox" data-s="s45" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">발표 스크립트 초안 작성</div><div class="badges"><span class="badge ai">AI 활용</span></div>
+<div class="ai-section"><button class="ai-toggle" onclick="togAI(this)">▸ 프롬프트 예시</button><div class="ai-content"><div class="plabel">Claude에 붙여넣기</div><div class="pbox">"아래 설계 제안서 핵심 내용을 바탕으로 [n]분 발표 스크립트를 작성해줘.
+구성: 인사·사업이해 → 설계컨셉 → 핵심 과제별 설명 → 마무리
+[핵심 내용 붙여넣기]"</div></div></div></div></div>
+<div class="item"><input type="checkbox" data-s="s45" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">예상 질의응답 준비</div><div class="badges"><span class="badge ai">AI 활용</span></div>
+<div class="ai-section"><button class="ai-toggle" onclick="togAI(this)">▸ 프롬프트 예시</button><div class="ai-content"><div class="plabel">Claude에 붙여넣기</div><div class="pbox">"심사위원이 질의응답에서 물어볼 가능성이 높은 질문 10개와 각 답변 초안을 작성해줘.
+예상 영역: 구조 가능성 / 공사비 현실성 / 법규 대응 / 운영 방안 / 차별성
+[제안서 내용 붙여넣기]"</div></div></div></div></div>
+<div class="item"><input type="checkbox" data-s="s45" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">공사비 질문 대응 준비</div></div></div>
+<div class="item"><input type="checkbox" data-s="s45" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">유지관리 질문 대응 준비</div></div></div>
+<div class="item"><input type="checkbox" data-s="s45" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">구조 가능성 질문 대응 준비</div></div></div>
+<div class="item"><input type="checkbox" data-s="s45" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">법규 질문 대응 준비</div></div></div>
+<div class="item"><input type="checkbox" data-s="s45" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">발표자 자격 서류 준비 확인</div><div class="inote">지침서 발표자 자격 조건 확인 (재직증명서·위임장 등)</div></div></div>
+<div class="item"><input type="checkbox" data-s="s45" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">발표 순서 추첨 대비 — 어느 순서도 대응 가능</div></div></div>
+<div class="item"><input type="checkbox" data-s="s45" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">발표 자료 구성 규정 확인 — 추가 자료 허용 여부</div><div class="inote">일부 공모는 제안서 내용 외 자료 사용 불가</div></div></div>
+</div></div>
+
+<div class="section">
+<div class="sec-hdr" onclick="togSec(this)"><span class="sec-num">4-6</span><h3>도면·설계설명서 표기 검수</h3><span class="sec-cnt" id="sc_s46">0/38</span><span class="chev open">▾</span></div>
+<div class="pbar"><div class="pfill pf4" id="sb_s46" style="width:0%"></div></div>
+<div class="sec-body open" id="s46_body">
+<div class="abox abox-b">표기 누락은 심사 감점 또는 실격 사유. 제출 전 반드시 도면별로 항목 대조할 것.</div>
+
+<div class="sub-t">설계 지침</div>
+<div class="item"><input type="checkbox" data-s="s46" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">설계 지침서 요구사항 준수 여부 전체 대조</div></div></div>
+
+<div class="sub-t">건축계획서</div>
+<div class="item"><input type="checkbox" data-s="s46" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">개요 — 위치, 대지면적, 건폐율, 용적률 등 수치 표기</div></div></div>
+<div class="item"><input type="checkbox" data-s="s46" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">지역·지구 및 도시계획사항 표기</div></div></div>
+<div class="item"><input type="checkbox" data-s="s46" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">건축물 규모 — 건축면적, 연면적, 높이, 층수 표기</div></div></div>
+<div class="item"><input type="checkbox" data-s="s46" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">건축물 용도별 면적 표기</div></div></div>
+<div class="item"><input type="checkbox" data-s="s46" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">주차장 규모 표기</div></div></div>
+<div class="item"><input type="checkbox" data-s="s46" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">인접 건축물 현황 표기</div></div></div>
+
+<div class="sub-t">배치도</div>
+<div class="item"><input type="checkbox" data-s="s46" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">축척 및 방위 표기</div><div class="badges"><span class="badge imp">중요</span></div></div></div>
+<div class="item"><input type="checkbox" data-s="s46" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">대지에 접한 도로의 길이 및 너비 표기</div></div></div>
+<div class="item"><input type="checkbox" data-s="s46" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">대지의 종·횡단면도 표기</div></div></div>
+<div class="item"><input type="checkbox" data-s="s46" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">건축선 및 대지경계선으로부터 건축물까지의 거리 표기</div></div></div>
+<div class="item"><input type="checkbox" data-s="s46" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">주차동선 및 옥외 주차계획 표기</div></div></div>
+<div class="item"><input type="checkbox" data-s="s46" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">공개공지 및 조경계획 표기</div></div></div>
+
+<div class="sub-t">평면도</div>
+<div class="item"><input type="checkbox" data-s="s46" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">1층 및 기준층 평면도 포함 여부</div></div></div>
+<div class="item"><input type="checkbox" data-s="s46" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">기둥, 벽, 창문 등의 위치 표기</div></div></div>
+<div class="item"><input type="checkbox" data-s="s46" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">방화구획 및 방화문의 위치 표기</div><div class="badges"><span class="badge imp">중요</span></div></div></div>
+<div class="item"><input type="checkbox" data-s="s46" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">복도 및 계단의 위치 표기</div></div></div>
+<div class="item"><input type="checkbox" data-s="s46" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">승강기의 위치 표기</div></div></div>
+
+<div class="sub-t">입면도</div>
+<div class="item"><input type="checkbox" data-s="s46" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">2면 이상 입면계획 작성 여부</div><div class="badges"><span class="badge imp">중요</span></div></div></div>
+
+<div class="sub-t">단면도</div>
+<div class="item"><input type="checkbox" data-s="s46" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">종·횡단면도 포함 여부</div></div></div>
+<div class="item"><input type="checkbox" data-s="s46" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">건축물의 높이, 각층의 높이 및 반자높이 표기</div></div></div>
+
+<div class="sub-t">설계설명서</div>
+<div class="item"><input type="checkbox" data-s="s46" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">공사개요 — 위치, 대지면적, 공사기간, 공사금액 등</div></div></div>
+<div class="item"><input type="checkbox" data-s="s46" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">사전조사사항 — 지반고, 기후, 동결심도, 수용인원, 상하수도, 주변지역 지질 및 지형, 인구, 교통, 지역·지구, 토지이용현황, 시설물현황</div></div></div>
+<div class="item"><input type="checkbox" data-s="s46" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">건축계획 — 배치, 평면, 입면계획, 동선계획, 개략조경계획, 주차계획, 교통처리계획</div></div></div>
+<div class="item"><input type="checkbox" data-s="s46" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">시공방법 기재</div></div></div>
+<div class="item"><input type="checkbox" data-s="s46" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">개략공정계획 포함</div></div></div>
+<div class="item"><input type="checkbox" data-s="s46" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">주요설비계획 기재</div></div></div>
+<div class="item"><input type="checkbox" data-s="s46" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">주요지재사용계획 기재</div></div></div>
+
+<div class="sub-t">구조계획서</div>
+<div class="item"><input type="checkbox" data-s="s46" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">설계근거기준 명시</div></div></div>
+<div class="item"><input type="checkbox" data-s="s46" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">구조재료의 성질 및 특성 기재</div></div></div>
+<div class="item"><input type="checkbox" data-s="s46" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">하중 조건분석 적용</div></div></div>
+<div class="item"><input type="checkbox" data-s="s46" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">구조의 형식 선정계획 기재</div></div></div>
+<div class="item"><input type="checkbox" data-s="s46" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">각부 구조계획 기재</div></div></div>
+<div class="item"><input type="checkbox" data-s="s46" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">건축 구조성능 — 단열, 내화, 차음, 진동장애 기재</div></div></div>
+<div class="item"><input type="checkbox" data-s="s46" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">구조안전검토 내용 포함</div></div></div>
+
+<div class="sub-t">지질조사서</div>
+<div class="item"><input type="checkbox" data-s="s46" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">토질개황 기재</div></div></div>
+<div class="item"><input type="checkbox" data-s="s46" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">각종 토질시험 내용</div></div></div>
+<div class="item"><input type="checkbox" data-s="s46" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">지하수위 기재</div></div></div>
+<div class="item"><input type="checkbox" data-s="s46" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">기초에 대한 의견 기재</div></div></div>
+
+<div class="sub-t">시방서</div>
+<div class="item"><input type="checkbox" data-s="s46" data-p="4" onchange="upd(this)"><div class="ib"><div class="it">표준시방서에 없는 공법 사용 시 시방내용 작성</div><div class="inote">국토해양부장관 작성 표준시방서에 없는 공법인 경우에 한함</div></div></div>
+
+</div></div>
+</div><!-- /phase4 -->
+<div class="footer"></div>
+</div><!-- /main -->
+<div class="toast" id="toast"></div>
+<script>
+const SECS={
+  s11:{p:1,tot:13},s12:{p:1,tot:10},s13:{p:1,tot:12},s14:{p:1,tot:8},
+  s21:{p:2,tot:10},s22:{p:2,tot:9},s23:{p:2,tot:10},s24:{p:2,tot:8},s25:{p:2,tot:9},
+  s31:{p:3,tot:7},s32:{p:3,tot:8},s33:{p:3,tot:5},s34:{p:3,tot:8},s35:{p:3,tot:8},
+  s41:{p:4,tot:9},s42:{p:4,tot:6},s43:{p:4,tot:5},s44:{p:4,tot:9},s45:{p:4,tot:9},s46:{p:4,tot:38}
+};
+const PTOTS={1:43,2:46,3:36,4:76};
+const scnt={};const pcnt={1:0,2:0,3:0,4:0};
+Object.keys(SECS).forEach(k=>scnt[k]=0);
+let dirty=false;
+
+function upd(cb){
+  const s=cb.dataset.s,p=parseInt(cb.dataset.p);
+  const t=cb.closest('.item').querySelector('.it');
+  if(cb.checked){scnt[s]++;pcnt[p]++;t.classList.add('done');}
+  else{scnt[s]--;pcnt[p]--;t.classList.remove('done');}
+  refreshUI(s,p);markDirty();
+}
+function refreshUI(s,p){
+  const pct=Math.round(scnt[s]/SECS[s].tot*100);
+  document.getElementById('sb_'+s).style.width=pct+'%';
+  document.getElementById('sc_'+s).textContent=scnt[s]+'/'+SECS[s].tot;
+  document.getElementById('cnt'+p).textContent=pcnt[p];
+  document.getElementById('pct'+p).textContent=Math.round(pcnt[p]/PTOTS[p]*100)+'%';
+}
+function togSec(hdr){
+  const body=hdr.parentElement.querySelector('.sec-body');
+  const chev=hdr.querySelector('.chev');
+  body.classList.toggle('open');chev.classList.toggle('open');
+}
+function showPhase(n,btn){
+  document.querySelectorAll('.phase-wrap').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('phase'+n).classList.add('active');
+  btn.classList.add('active');
+}
+function togAI(btn){
+  const c=btn.nextElementSibling;
+  c.classList.toggle('open');
+  btn.textContent=c.classList.contains('open')?'▾ 닫기':'▸ 프롬프트 예시';
+}
+function gatherData(){
+  const checks={};
+  document.querySelectorAll('input[type=checkbox][data-s]').forEach((cb,i)=>{checks[i]=cb.checked;});
+  return{v:3,ts:new Date().toISOString(),
+    pj:{name:document.getElementById('pj_name').value,client:document.getElementById('pj_client').value,
+      deadline:document.getElementById('pj_deadline').value,jury:document.getElementById('pj_jury').value,
+      budget:document.getElementById('pj_budget').value,area:document.getElementById('pj_area').value},checks};
+}
+function applyData(data){
+  if(!data||data.v!==3)return false;
+  const pj=data.pj||{};
+  ['name','client','deadline','jury','budget','area'].forEach(k=>{
+    const el=document.getElementById('pj_'+k);if(el)el.value=pj[k]||'';
+  });
+  Object.keys(SECS).forEach(k=>scnt[k]=0);
+  Object.keys(pcnt).forEach(k=>pcnt[k]=0);
+  document.querySelectorAll('input[type=checkbox][data-s]').forEach(cb=>{
+    cb.checked=false;cb.closest('.item').querySelector('.it').classList.remove('done');
+  });
+  document.querySelectorAll('input[type=checkbox][data-s]').forEach((cb,i)=>{
+    if(data.checks&&data.checks[i]){
+      cb.checked=true;cb.closest('.item').querySelector('.it').classList.add('done');
+      scnt[cb.dataset.s]++;pcnt[parseInt(cb.dataset.p)]++;
+    }
+  });
+  Object.keys(SECS).forEach(s=>refreshUI(s,SECS[s].p));
+  return true;
+}
+function saveData(){
+  const data=gatherData();
+  const json=JSON.stringify(data);
+  try{localStorage.setItem('competition_cl',json);}catch(e){}
+  const blob=new Blob([json],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  const pname=document.getElementById('pj_name').value||'공모체크리스트';
+  a.href=url;a.download=pname.replace(/\s+/g,'_')+'_'+new Date().toISOString().slice(0,10)+'.json';
+  a.click();URL.revokeObjectURL(url);
+  dirty=false;
+  document.getElementById('saveStatus').textContent='저장 '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'});
+  showToast('저장 완료 — JSON 파일이 다운로드되었습니다','ok');
+}
+function loadData(){
+  const input=document.createElement('input');input.type='file';input.accept='.json';
+  input.onchange=e=>{
+    const file=e.target.files[0];if(!file)return;
+    const reader=new FileReader();
+    reader.onload=ev=>{
+      try{
+        const data=JSON.parse(ev.target.result);
+        if(applyData(data)){dirty=false;document.getElementById('saveStatus').textContent='불러옴';showToast('불러오기 완료','ok');}
+        else showToast('파일 형식이 맞지 않습니다','err');
+      }catch(err){showToast('파일을 읽을 수 없습니다','err');}
+    };reader.readAsText(file);
+  };input.click();
+}
+function resetAll(){
+  if(!confirm('모든 체크와 입력 내용을 초기화할까요?'))return;
+  ['name','client','deadline','jury','budget','area'].forEach(k=>{document.getElementById('pj_'+k).value='';});
+  Object.keys(SECS).forEach(k=>scnt[k]=0);Object.keys(pcnt).forEach(k=>pcnt[k]=0);
+  document.querySelectorAll('input[type=checkbox][data-s]').forEach(cb=>{
+    cb.checked=false;cb.closest('.item').querySelector('.it').classList.remove('done');
+  });
+  Object.keys(SECS).forEach(s=>refreshUI(s,SECS[s].p));
+  dirty=false;document.getElementById('saveStatus').textContent='저장 안 됨';
+  showToast('초기화 완료','ok');
+}
+function markDirty(){dirty=true;document.getElementById('saveStatus').textContent='미저장 변경사항 있음';}
+function showToast(msg,type){
+  const t=document.getElementById('toast');t.textContent=msg;
+  t.className='toast show toast-'+type;setTimeout(()=>t.classList.remove('show'),2500);
+}
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});
+setInterval(()=>{if(dirty){try{localStorage.setItem('competition_cl',JSON.stringify(gatherData()));}catch(e){}}},30000);
+window.addEventListener('DOMContentLoaded',()=>{
+  try{
+    const saved=localStorage.getItem('competition_cl');
+    if(saved){const data=JSON.parse(saved);if(data&&data.v===3){applyData(data);document.getElementById('saveStatus').textContent='자동 복원됨';}}
+  }catch(e){}
+});
+</script>
+</body>
+</html>
